@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Something Special 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background: linear-gradient(to bottom, #ffe6f0, #fff);
+  font-family: 'Poppins', sans-serif;
+  text-align:center;
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  padding:30px;
+  animation: fadeIn 1s;
+}
+
+.active{ display:block; }
+
+h1{
+  font-family:'Pacifico', cursive;
+  font-size:42px;
+  color:#ff4d88;
+}
+
+p{
+  font-size:22px;
+}
+
+.btn{
+  padding:14px 30px;
+  margin:15px;
+  font-size:20px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  background:#ff4d88;
+  color:white;
+}
+
+.btn:hover{ transform:scale(1.1); }
+
+.arrow{
+  font-size:50px;
+  animation: bounce 1s infinite;
+  cursor:pointer;
+}
+
+.flower{
+  position:absolute;
+  top:-50px;
+  font-size:30px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall{
+  to{ transform: translateY(110vh); }
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(15px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h1>ASSALAM O ALAIKUM 🌸</h1>
+  <p>Kya aap isse open karna chahogi?</p>
+  <button class="btn" onclick="next(2)">YES</button>
+  <button class="btn">NO</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <p>Kya aap <b>Amna</b> ho? 💗</p>
+  <button class="btn" onclick="next(3)">YES</button>
+  <button class="btn">NO</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <p>Yeh sirf <b>aap ke liye</b> hai 🌷</p>
+  <div class="arrow" onclick="next(4)">⬇️</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <h1>💌 Thank You Amna 💌</h1>
+  <p>
+    Aaj ki video bohot sundar thi  
+    <br>  
+    Shukriya 💓
+  </p>
+
+  <!-- IMAGE PLACEHOLDER -->
+  <p style="margin-top:30px;">
+    📸 <br>
+    <small>(Yahan tum apni picture add kar sakti ho)</small>
+  </p>
+</div>
+
+<script>
+function next(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+
+// flowers
+for(let i=0;i<25;i++){
+  let f=document.createElement('div');
+  f.className='flower';
+  f.innerHTML='🌸';
+  f.style.left=Math.random()*100+'vw';
+  f.style.animationDuration=(3+Math.random()*5)+'s';
+  document.body.appendChild(f);
+}
+</script>
+
+</body>
+</html>
